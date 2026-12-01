@@ -1,5 +1,25 @@
 # Publicação das tarefas de front-end no GitHub
 
+## Revisão de 25/11/2026 — link do chatbot
+
+As issues [#91](https://github.com/Jukamargo/frontend-pi-gestao-de-custos/issues/91), [#92](https://github.com/Jukamargo/frontend-pi-gestao-de-custos/issues/92) e [#93](https://github.com/Jukamargo/frontend-pi-gestao-de-custos/issues/93) foram atualizadas e verificadas em **A validar**, com o endereço fornecido pela equipe, novos títulos, critérios técnicos verificados e aceite autenticado pendente. O histórico anterior foi preservado nos detalhes de cada issue. O impedimento de obter o endereço foi removido da #92; permissões de uso e telemetria continuam acompanhadas separadamente em #124 e #123.
+
+O quadro tem **134 itens**: 122 A validar, 10 A fazer, 1 Em andamento e 1 Concluído. Os status dos demais cartões foram preservados e nenhuma issue foi encerrada. A entrega inclui lint, build e 12 testes de navegação/teclado, temas e responsividade, com o destino externo interceptado. Consulte [o acesso configurado e seus limites](../CHATBOT.md) e o plano versionado `chatbot-acesso.json`.
+
+## Revisão de 24/11/2026 — aplicativos demonstrativos
+
+Atualização aplicada e verificada em [GitHub Projects](https://github.com/users/Jukamargo/projects/2): **134 cartões**, distribuídos em 121 A validar, 11 A fazer, 1 Em andamento e 1 Concluído.
+
+- [#133 — GC-DEMO-001](https://github.com/Jukamargo/frontend-pi-gestao-de-custos/issues/133): JSON demonstrativo dos 16 alvos e referências oficiais, em A validar.
+- [#134 — GC-DEMO-002](https://github.com/Jukamargo/frontend-pi-gestao-de-custos/issues/134): indicadores por aplicativo e download JSON, em A validar.
+- [#135 — GC-DEMO-003](https://github.com/Jukamargo/frontend-pi-gestao-de-custos/issues/135): validação local de dados e interface, em A validar.
+
+As integrações reais #121 e #123 foram movidas de Em andamento para A fazer devido aos acessos externos pendentes. As notas de #124, #127, #129 e #131 distinguem a demonstração da operação real. Os outros cartões mantêm seus status e nenhum estado de issue foi alterado. As entregas de código estão locais, sem commit, push ou deploy nesta atualização.
+
+Evidência local: 19 testes de dados e três de interface responsiva aprovados; lint e build aprovados. Também foram exercitados os dois testes existentes do contrato de coleta externa por respostas interceptadas, sem consultar APIs dos fornecedores. Referências, cálculos e limites estão em [DEMONSTRACAO_APPS.md](../DEMONSTRACAO_APPS.md). O plano e o script de reconciliação estão descritos no [guia do Kanban](README.md).
+
+## Histórico da publicação original
+
 Repositório: [Jukamargo/frontend-pi-gestao-de-custos](https://github.com/Jukamargo/frontend-pi-gestao-de-custos).
 
 **120 issues exclusivas de front-end verificadas pela API**, com títulos, descrições, tabelas de informações, critérios de aceite e rótulos de área e prioridade correspondentes ao backlog local.

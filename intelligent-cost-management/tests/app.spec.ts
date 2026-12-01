@@ -3,6 +3,12 @@ import { costs } from '../src/data/costs'
 import { currency } from '../src/services/costService'
 import { employees, variableExpenses } from '../src/data/people'
 import { consolidateEmployee } from '../src/services/consolidationService'
+import { demoReference, demoSnapshot } from '../src/data/monitoring'
+import { chatbotUrl } from '../src/data/chatbot'
+import {
+  summarizeMonitoring,
+  systemMonitors,
+} from '../src/services/monitoringService'
 
 function luminance(color: string) {
   const channels = (color.match(/[\d.]+/g) ?? [])
@@ -84,7 +90,7 @@ test('reorganizar banner e valores sem cortes nas bordas das resoluções', asyn
     const state = await page.evaluate(() => {
       const elements = [
         ...document.querySelectorAll<HTMLElement>(
-          '.header-inner,.hero-content,.hero-content h1,.hero-buttons,.hero-buttons .button',
+          '.header-inner,.hero-content,.hero-content h1,.hero-buttons,.hero-buttons .button,.hero-telemetry,.hero-telemetry-overview,.hero-telemetry-legend,.hero-telemetry-apps li',
         ),
       ]
       return {
@@ -146,20 +152,166 @@ test('reorganizar banner e valores sem cortes nas bordas das resoluções', asyn
   }
 })
 
-test('manter apenas o botão de acesso futuro ao chatbot sem interface de conversa', async ({
+test('destacar a telemetria demonstrativa no banner e abrir o monitoramento', async ({
   page,
+}, testInfo) => {
+  await page.emulateMedia({ colorScheme: 'light' })
+  await page.goto('/')
+  const preview = page.getByRole('complementary', {
+    name: 'Cada conexão conta.',
+  })
+  const summary = summarizeMonitoring(
+    systemMonitors(demoSnapshot(), Date.parse(demoReference)),
+  )
+  await expect(preview).toBeVisible()
+  await expect(preview).toContainText('Demonstração')
+  await expect(preview).toContainText('Dados fictícios')
+  await expect(preview.locator('.hero-telemetry-total > strong')).toHaveText(
+    String(summary.total),
+  )
+  await expect(
+    preview.getByLabel('Resumo da simulação').getByRole('listitem'),
+  ).toHaveCount(4)
+  await expect(
+    preview
+      .getByLabel('Aplicativos em destaque na simulação')
+      .getByRole('listitem'),
+  ).toHaveText([
+    /Sólides.*Disponível/,
+    /Omie.*Degradado/,
+    /SharePoint.*Indisponível/,
+  ])
+  await expect(page.locator('.hero-primary')).toHaveAttribute(
+    'href',
+    '/monitoramento',
+  )
+  await page.locator('.hero-section').screenshot({
+    path: `artifacts/${testInfo.project.name}-hero-telemetry-light.png`,
+  })
+  await page.getByRole('switch', { name: 'Modo escuro' }).click()
+  await expect(preview).toContainText('Dados fictícios')
+  await page.locator('.hero-section').screenshot({
+    path: `artifacts/${testInfo.project.name}-hero-telemetry-dark.png`,
+  })
+  await preview.getByRole('link', { name: 'Ver telemetria completa' }).click()
+  await expect(page).toHaveURL(/\/monitoramento$/)
+  await expect(
+    page.getByRole('heading', { name: 'Monitoramento do backoffice' }),
+  ).toBeVisible()
+  await expect(page.locator('.system-monitor-card')).toHaveCount(summary.total)
+})
+
+test('abrir o chatbot da equipe em nova aba pelo link configurado', async ({
+  page,
+  context,
 }) => {
-  for (const path of ['/', '/demonstracao']) {
+  await context.route(chatbotUrl, (route) =>
+    route.fulfill({
+      contentType: 'text/html',
+      body: '<title>Destino externo de teste</title>',
+    }),
+  )
+  for (const path of [
+    '/',
+    '/sobre',
+    '/beneficios',
+    '/demonstracao',
+    '/tecnologias',
+  ]) {
     await page.goto(path)
-    const buttons = page.getByRole('button', { name: 'Chatbot — em breve' })
-    await expect(buttons.first()).toBeVisible()
-    for (const button of await buttons.all())
-      await expect(button).toBeDisabled()
+    const links = page.getByRole('link', {
+      name: 'Acessar chatbot da equipe (abre em nova aba)',
+    })
+    await expect(links.first()).toBeVisible()
+    for (const link of await links.all()) {
+      await expect(link).toHaveAttribute('href', chatbotUrl)
+      await expect(link).toHaveAttribute('target', '_blank')
+      await expect(link).toHaveAttribute('rel', 'noopener noreferrer')
+    }
+    await links.first().focus()
+    const opened = context.waitForEvent('page')
+    await links.first().press('Enter')
+    const external = await opened
+    await external.waitForLoadState()
+    await expect(external).toHaveURL(chatbotUrl)
+    await expect(external).toHaveTitle('Destino externo de teste')
+    expect(new URL(page.url()).pathname).toBe(path)
+    await external.close()
+    await expect(
+      page.getByRole('button', { name: 'Chatbot — em breve' }),
+    ).toHaveCount(0)
     await expect(page.getByRole('log')).toHaveCount(0)
-    await expect(page.getByRole('textbox')).toHaveCount(0)
+    await expect(page.locator('input[placeholder*="pergunta" i]')).toHaveCount(
+      0,
+    )
     await expect(
       page.getByRole('button', { name: 'Enviar pergunta' }),
     ).toHaveCount(0)
+  }
+})
+
+test('destacar pendências administrativas e abrir o aplicativo correspondente', async ({
+  page,
+}, testInfo) => {
+  await page.goto('/')
+  const section = page.getByRole('region', {
+    name: 'O que precisa de atenção?',
+  })
+  await expect(section).toContainText('Dados fictícios')
+  await expect(section.locator('.home-pending-count')).toHaveText([
+    '12',
+    '7',
+    '3',
+  ])
+  await expect(
+    section.getByRole('article', { name: 'Backups pendentes' }),
+  ).toContainText('36 de 48')
+  await expect(
+    section.getByRole('article', { name: 'Documentos aguardando assinatura' }),
+  ).toContainText('41 de 48')
+  await expect(
+    section.getByRole('article', { name: 'Despesas a conciliar' }),
+  ).toContainText('357 de 360')
+  for (const dark of [false, true]) {
+    if (dark) await page.getByRole('switch', { name: 'Modo escuro' }).click()
+    await section.screenshot({
+      path: `artifacts/${testInfo.project.name}-pending-${dark ? 'dark' : 'light'}.png`,
+    })
+  }
+  if (testInfo.project.name === 'mobile') {
+    for (const width of [320, 390, 601]) {
+      await page.setViewportSize({ width, height: 844 })
+      expect(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth,
+        ),
+      ).toBe(true)
+      expect(
+        await section
+          .locator('.home-pending-card')
+          .evaluateAll(
+            (cards) =>
+              cards.filter((card) => card.scrollWidth > card.clientWidth + 1)
+                .length,
+          ),
+      ).toBe(0)
+    }
+  }
+  for (const [action, name] of [
+    ['Conferir backups', 'SharePoint'],
+    ['Conferir assinaturas', 'Autentique'],
+    ['Conferir despesas', 'Omie'],
+  ]) {
+    await page.goto('/')
+    await section.getByRole('link', { name: action }).click()
+    await expect(page).toHaveURL(/\/monitoramento\?mode=demo&system=/)
+    await expect(page.locator('.system-monitor-card')).toHaveCount(1)
+    await expect(page.getByRole('article', { name, exact: true })).toBeVisible()
+    await expect(
+      page.getByRole('status').filter({ hasText: 'Dados fictícios' }),
+    ).toBeVisible()
+    await page.getByRole('button', { name: 'Ver todos os aplicativos' }).click()
+    await expect(page.locator('.system-monitor-card')).toHaveCount(16)
   }
 })
 

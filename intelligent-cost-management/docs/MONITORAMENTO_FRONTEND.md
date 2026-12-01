@@ -2,11 +2,11 @@
 
 Primeira implementação funcional da [arquitetura do backoffice](MONITORAMENTO_BACKOFFICE.md). A rota **`/monitoramento`** está acessível pela navegação da aplicação, pelo menu mobile e pelo rodapé.
 
-As APIs de RH e Financeiro informadas são **mocks no Render**. O agente está no Gemini Enterprise e ainda não foi publicado. O [guia das APIs mock](INTEGRACAO_APIS_MOCK.md) registra os endpoints e o coletor pontual disponível, que pode alimentar o painel local. Uma medição verdadeira desses mocks não confirma a saúde dos fornecedores reais.
+As APIs de RH e Financeiro informadas são **mocks no Render**. O [acesso externo ao ambiente do agente](CHATBOT.md) está configurado pelo link fornecido pela equipe; publicação de um canal de conversa e exportação de telemetria não foram confirmadas. O [guia das APIs mock](INTEGRACAO_APIS_MOCK.md) registra os endpoints e o coletor pontual disponível, que pode alimentar o painel local. Uma medição verdadeira desses mocks não confirma a saúde dos fornecedores reais.
 
 ## Comportamento disponível
 
-- Inventário de alvos do backoffice, derivado do mapa de RH e acrescido de Sólides, Omie, agente externo, portal interno e Autentique. Jurídico permanece fora das automações atuais.
+- Inventário de 16 alvos do backoffice, derivado do mapa de RH e acrescido de Sólides, Omie, Onfly, agente externo, portal interno e Autentique. Jurídico permanece fora das automações atuais.
 - Separação entre saúde observada, configuração informada da integração e resultado dos processos.
 - Indicadores e contagem calculados a partir do mesmo recorte filtrado.
 - Busca por nome, área ou processo, com normalização de acentos; filtros por saúde e configuração da integração; limpeza e estado vazio.
@@ -16,7 +16,7 @@ As APIs de RH e Financeiro informadas são **mocks no Render**. O agente está n
 
 ### Dados da coleta
 
-Sem endereço configurado, o front-end não faz requisições de monitoramento. Todos os alvos começam com **Sem telemetria** e integração **Não informado**. Isso não informa se o fornecedor ou conector externo está ligado, desligado ou configurado.
+Sem endereço configurado, o front-end abre o **Cenário demonstrativo** e não faz requisições de monitoramento. Ao selecionar **Dados da coleta**, todos os alvos ficam com **Sem telemetria** e integração **Não informado**. Isso não informa se o fornecedor ou conector externo está ligado, desligado ou configurado.
 
 Com uma API agregada configurada, a interface consulta essa API a cada **30 segundos**, oferece atualização manual e limita cada chamada a **12 segundos**. Requisições pendentes são canceladas ao mudar de modo ou sair da página. O front-end não chama Sólides, Omie ou outros fornecedores diretamente.
 
@@ -24,11 +24,13 @@ Falhas HTTP, de rede, timeout ou de contrato são apresentadas com opção de te
 
 ### Cenário demonstrativo
 
-Ativado explicitamente pelo botão **Cenário demonstrativo**. Usa fixtures determinísticas, com referência fixa em **5 de novembro de 2026, às 12h de Brasília**. Não consulta sistemas externos e não avança como se fosse uma coleta em tempo real.
+Abre por padrão quando `VITE_MONITORING_API_URL` não está configurada; também pode ser selecionado pelo botão **Cenário demonstrativo** ou pelo parâmetro `mode=demo`. O arquivo versionado `src/data/mocks/connected-apps.json` é a base dos 16 cards. O seletor **Cenário da demonstração** oferece visão geral, operação normal, falha na integração, acesso recusado e coleta vencida. A escolha fica na URL e é preservada na recarga. Usa referência fixa em **24 de novembro de 2026, às 12h de Brasília** e indicadores administrativos da competência **10/2026**. A coleta vencida avalia as observações às **12h02**, sem alterar sua origem ou validade. Não consulta sistemas externos nem avança como uma coleta em tempo real.
 
-Os exemplos incluem alvo disponível com integração pausada, erro de autorização sem classificar o fornecedor como indisponível, degradação, falha e manutenção. As taxas e o p95 usam 12 verificações fictícias por alvo em uma janela de uma hora.
+Os exemplos incluem alvo disponível com integração pausada, erro de autorização sem classificar o fornecedor como indisponível, degradação, falha e manutenção. As taxas e o p95 usam 60 verificações fictícias por adaptador em uma janela de uma hora, com histograma e denominadores no JSON. Rotinas manuais ou propostas mantêm métricas técnicas `null`, mas apresentam contadores administrativos fictícios. Consulte [fontes, estrutura e limites da demonstração](DEMONSTRACAO_APPS.md).
 
-A execução fictícia do agente termina com falha na consulta financeira; a Consolidação fica **Não executada**, sem duração inventada. Não há conversa, botão para disparar o agente, controle de fornecedores ou envio de alertas reais.
+A execução fictícia acompanha o cenário selecionado: sucesso nas quatro etapas, falha financeira com Consolidação não executada, recusa ao RH com as duas etapas seguintes não executadas ou dados vencidos sem informação. O botão **Baixar dados JSON** exporta o cenário selecionado, incluindo o horário de avaliação e os mesmos estados normalizados apresentados na tela. Não há conversa, botão para disparar o agente, controle de fornecedores ou envio de alertas reais.
+
+Os atalhos de pendências da home usam `mode=demo&system=ID` para abrir apenas o aplicativo correspondente, sem depender da configuração de API real. **Ver todos os aplicativos** restaura o inventário. Os parâmetros de cenário inválidos usam a visão geral e os IDs de sistemas desconhecidos não restringem o inventário.
 
 ## Configuração da API agregada
 

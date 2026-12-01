@@ -1,0 +1,10 @@
+services:
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: gestao-de-custos-frontend:latest
+    container_name: gestao-de-custos-frontend
+    ports:
+      - "8080:80"
+    restart: unless-stopped

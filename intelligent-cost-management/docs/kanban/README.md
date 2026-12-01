@@ -4,6 +4,43 @@ Os **120 cartões solicitados são tarefas exclusivas do front-end no GitHub**, 
 
 Quadro: **[Gestão de custos — Front-end](https://github.com/users/Jukamargo/projects/2)**.
 
+## Atualização de 25/11/2026 — acesso ao chatbot da equipe
+
+O link fornecido pelo responsável foi configurado em `src/data/chatbot.ts`, com **Acessar chatbot** abrindo o ambiente da equipe no Google Cloud em nova aba. Os textos da interface e a documentação foram atualizados. O plano desta revisão está em `chatbot-acesso.json`.
+
+| Cartão                                                                                 | Entrega atual                                             | Status verificado |
+| -------------------------------------------------------------------------------------- | --------------------------------------------------------- | ----------------- |
+| [#91 — GC-KB-091](https://github.com/Jukamargo/frontend-pi-gestao-de-custos/issues/91) | Atalho compartilhado, teclado, nova aba e responsividade  | A validar         |
+| [#92 — GC-KB-092](https://github.com/Jukamargo/frontend-pi-gestao-de-custos/issues/92) | Endereço fornecido e direcionamento configurado           | A validar         |
+| [#93 — GC-KB-093](https://github.com/Jukamargo/frontend-pi-gestao-de-custos/issues/93) | Comunicação do acesso externo na interface e documentação | A validar         |
+
+A #92 saiu de **A fazer** para **A validar** e deixou de ter o impedimento de obter o endereço. O acesso autenticado e o aceite da equipe permanecem pendentes: a rota fornecida é `agent-flow-builder`, sem confirmação de URL pública de conversa, API ou telemetria. As dependências de permissões e telemetria continuam em #124 e #123. Nenhuma issue foi encerrada e os outros status do quadro foram preservados.
+
+Verificação: **134 itens**, sendo **122 em A validar**, **10 em A fazer**, **1 em Em andamento** e **1 em Concluído**. Evidências técnicas: lint, build e 12 testes de interface aprovados; a navegação externa foi interceptada nos testes, sem autenticação ou execução real do agente. O registro detalhado do destino está em [CHATBOT.md](../CHATBOT.md).
+
+## Atualização de 24/11/2026 — demonstração dos aplicativos
+
+O quadro foi reconciliado e verificado no GitHub: **134 itens**, sendo **121 em A validar**, **11 em A fazer**, **1 em Em andamento** e **1 em Concluído**. As 120 tarefas originais permanecem no quadro, acompanhadas das 11 de telemetria e das três entregas demonstrativas abaixo.
+
+| Entrega                                               | Issue                                                                        | Status    |
+| ----------------------------------------------------- | ---------------------------------------------------------------------------- | --------- |
+| GC-DEMO-001 — JSON dos 16 alvos e fontes oficiais     | [#133](https://github.com/Jukamargo/frontend-pi-gestao-de-custos/issues/133) | A validar |
+| GC-DEMO-002 — indicadores e download no monitoramento | [#134](https://github.com/Jukamargo/frontend-pi-gestao-de-custos/issues/134) | A validar |
+| GC-DEMO-003 — dados, interface responsiva e validação | [#135](https://github.com/Jukamargo/frontend-pi-gestao-de-custos/issues/135) | A validar |
+
+As issues **#121 e #123** saíram de Em andamento para **A fazer**, pois continuam bloqueadas por API agregada e eventos autorizados do agente. As issues **#124, #127, #129 e #131** receberam o contexto atualizado, preservando seus status. A #122 permanece Em andamento: a coleta pontual dos mocks é uma entrega independente. Nenhuma issue foi encerrada, nem recebeu responsável ou prazo nesta atualização.
+
+A implementação da demonstração está no workspace local, com testes aprovados; aceite da equipe e publicação do código continuam pendentes. A demonstração não conclui a homologação de APIs reais. Consulte [as fontes e os limites dos dados](../DEMONSTRACAO_APPS.md).
+
+O plano versionado é `demonstracao-apps.json`. Para inspecionar a reconciliação ou aplicá-la novamente, use, na pasta da aplicação:
+
+```powershell
+node docs/kanban/reconciliar-demonstracao.mjs --plan
+node docs/kanban/reconciliar-demonstracao.mjs --apply
+```
+
+O primeiro comando faz leituras do GitHub e prepara os corpos localmente, sem mutações remotas. O segundo altera somente os cartões e metadados indicados no plano, detecta os marcadores existentes para evitar duplicações, faz backup em `artifacts/kanban-demo/` e verifica os corpos e os status finais. Requer GitHub CLI autenticado com acesso ao repositório e ao Project. O relatório sanitizado fica em `artifacts/kanban-demo/verified.json`. Não executar os modos antigos de atualização para reconstituir esta revisão; eles tratam do backlog original.
+
 ## Uso do quadro
 
 - Abra a visualização **Kanban**, organizada pelo campo Status.

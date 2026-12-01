@@ -17,21 +17,23 @@ Atalhos: [Instalação](#instalação-e-execução) · [Deploy](#deploy-na-verce
 
 ## Sobre o projeto
 
-Front-end de apresentação e demonstração do projeto de **automação interna de backoffice**, no contexto 2RPnet / Inovanet Tech. O objetivo é conectar ferramentas e reduzir tarefas manuais nas rotinas administrativas de RH, Financeiro, documentos e comunicação. O chatbot é desenvolvido externamente e sua integração a esta interface está pendente. A **gestão de custos por colaborador é um dos casos de uso**, com dados de RH e Financeiro.
+Front-end de apresentação e demonstração do projeto de **automação interna de backoffice**, no contexto 2RPnet / Inovanet Tech. O objetivo é conectar ferramentas e reduzir tarefas manuais nas rotinas administrativas de RH, Financeiro, documentos e comunicação. O chatbot é desenvolvido externamente e tem um atalho para o ambiente disponibilizado pela equipe no Google Cloud. A **gestão de custos por colaborador é um dos casos de uso**, com dados de RH e Financeiro.
 
 O escopo foi alinhado ao documento `CONTEXTO_GERAL_PROJETO.md` fornecido pelo responsável. Consulte o [mapeamento de escopo](intelligent-cost-management/docs/ESCOPO_FRONTEND.md) para distinguir o projeto de referência das funcionalidades executadas nesta interface.
 
 As observações posteriores sobre fornecedores e rotinas estão no [mapeamento do ecossistema de RH](intelligent-cost-management/docs/ECOSSISTEMA_RH.md) e na página **Tecnologias**. O registro distingue propostas de automação, restrições, processos em análise e atividades fora do escopo atual.
 
-A pendência é [integrar o acesso ao chatbot externo](intelligent-cost-management/docs/CHATBOT.md). Nesta versão, há apenas o botão **Chatbot — em breve**, desabilitado até a configuração e validação dessa integração. O agente não será recriado neste repositório. A rota `/demonstracao` apresenta o contexto, o espaço reservado para o vídeo e o exemplo de custos por seletores.
+O botão **Acessar chatbot** abre em nova aba o [ambiente externo da equipe](https://vertexaisearch.cloud.google.com/home/cid/cae0cdf7-035a-4e16-b30d-e41fd77960ae/r/agent-flow-builder/13380483809853947665?hl=en_US), conforme o link fornecido em **25/11/2026**. O acesso depende das permissões da conta Google. O endereço usa a rota do Flow Builder; não comprova publicação de uma conversa para usuários finais nem integração por API. Consulte [o registro de acesso ao chatbot](intelligent-cost-management/docs/CHATBOT.md). A rota `/demonstracao` apresenta o contexto, o espaço reservado para o vídeo e o exemplo de custos por seletores.
+
+No board, as tarefas do chatbot **#91, #92 e #93** estão em **A validar**, com o direcionamento implementado e a validação autenticada da equipe pendente. O [registro atualizado do Kanban](intelligent-cost-management/docs/kanban/README.md) distingue esse acesso das integrações e da telemetria ainda não confirmadas.
 
 O fluxo informado pela equipe é **Manual Trigger → Consulta RH (Sólides) → Consulta Financeiro (Omie) → Consolidação**, com requisições separadas para RH e Financeiro e um nó próprio de consolidação após a Omie. As respostas têm como referência a documentação oficial dessas plataformas, conforme informado pelo responsável. Essa confirmação atualiza o agrupamento de nós descrito no documento original. Consulte o [registro do chatbot](intelligent-cost-management/docs/CHATBOT.md#fluxo-informado-do-agente-externo).
 
-O [plano de monitoramento do backoffice](intelligent-cost-management/docs/MONITORAMENTO_BACKOFFICE.md) define arquitetura, cobertura e métricas. A primeira [interface de monitoramento](intelligent-cost-management/docs/MONITORAMENTO_FRONTEND.md) está em **`/monitoramento`**, com inventário sem telemetria por padrão, cenário fictício opcional, filtros e visão dos quatro nós do agente. O adaptador de leitura pode ser configurado por `VITE_MONITORING_API_URL`; coleta, armazenamento e alertas reais dependem dos serviços externos.
+O [plano de monitoramento do backoffice](intelligent-cost-management/docs/MONITORAMENTO_BACKOFFICE.md) define arquitetura, cobertura e métricas. A [interface de monitoramento](intelligent-cost-management/docs/MONITORAMENTO_FRONTEND.md) está em **`/monitoramento`**, com **demonstração em JSON dos 16 alvos mapeados**, indicadores administrativos, referências oficiais por aplicativo, download do cenário selecionado, filtros e visão dos quatro nós do agente. Sem API configurada, o cenário fictício abre automaticamente. O seletor oferece visão geral, operação normal, falha na integração, acesso recusado e coleta vencida; as escolhas podem ser compartilhadas pela URL. A home resume as pendências de backup, assinaturas e conciliação, com atalhos para cada aplicativo. O modo **Dados da coleta** mantém os alvos sem telemetria até receber observações válidas. O adaptador de leitura pode ser configurado por `VITE_MONITORING_API_URL`; coleta, armazenamento e alertas reais dependem dos serviços externos. Veja [fontes e limites dos dados demonstrativos](intelligent-cost-management/docs/DEMONSTRACAO_APPS.md).
 
 Para as duas APIs mock fornecidas, `npm.cmd run monitor:collect` gera uma verificação pontual sanitizada que o painel pode ler localmente. Veja os [comandos e limites da coleta dos mocks](intelligent-cost-management/docs/INTEGRACAO_APIS_MOCK.md). O comando não dispara o agente nem monitora as plataformas reais Sólides e Omie.
 
-Os **120 cartões originais são tarefas exclusivamente de front-end para o [Kanban externo no GitHub](https://github.com/users/Jukamargo/projects/2)**, com título e descrição, e não registros do dashboard financeiro nem tarefas de backend ou infraestrutura. O backlog original e sua publicação estão documentados em [docs/kanban](intelligent-cost-management/docs/kanban/README.md). O quadro também recebeu as solicitações de telemetria **GC-TEL-001 a GC-TEL-011**, nas issues **#121 a #131**, com impedimentos e dependências externas; a integração do chatbot continua na [issue #92](https://github.com/Jukamargo/frontend-pi-gestao-de-custos/issues/92). A base fictícia de colaboradores da aplicação é independente desse quadro de tarefas.
+Os **120 cartões originais são tarefas exclusivamente de front-end para o [Kanban externo no GitHub](https://github.com/users/Jukamargo/projects/2)**, com título e descrição, e não registros do dashboard financeiro nem tarefas de backend ou infraestrutura. O backlog original e sua publicação estão documentados em [docs/kanban](intelligent-cost-management/docs/kanban/README.md). O quadro também recebeu as solicitações de telemetria **GC-TEL-001 a GC-TEL-011**, nas issues **#121 a #131**, com impedimentos e dependências externas; a integração do chatbot continua na [issue #92](https://github.com/Jukamargo/frontend-pi-gestao-de-custos/issues/92). Em **24/11/2026**, foram adicionadas as entregas demonstrativas **GC-DEMO-001 a GC-DEMO-003**, nas issues **#133 a #135**, em **A validar**. O quadro tem **134 itens**; as integrações reais #121 e #123 voltaram para **A fazer** enquanto aguardam acessos. A implementação demonstrativa está local, com aceite e publicação pendentes. A base fictícia de colaboradores da aplicação é independente desse quadro de tarefas.
 
 ## Caso de uso: custos por colaborador
 
@@ -75,6 +77,7 @@ npm run build        # TypeScript e build de produção em dist/
 npm run preview      # Prévia do build
 npm test             # Dados e interface nas três resoluções
 npm run test:data    # Somente regras, integridade e consolidação
+npm run demo:generate # Regenerar o JSON demonstrativo dos aplicativos
 npm run format       # Formatação do código e documentação
 ```
 
@@ -126,7 +129,7 @@ Como alternativa ao cadastro manual, escolha **New → Blueprint**, selecione o 
 
 ### Monitoramento no ambiente publicado
 
-O site funciona sem variáveis de ambiente; o painel permanece **Sem telemetria**. Quando a API agregada estiver disponível, configure `VITE_MONITORING_API_URL` com sua URL HTTPS autorizada no projeto de cada plataforma e gere um novo deploy. O endereço deve apontar para o contrato agregado descrito no [guia de monitoramento](intelligent-cost-management/docs/MONITORAMENTO_FRONTEND.md), com autorização e CORS compatíveis com a origem publicada.
+O site funciona sem variáveis de ambiente; o painel abre o **Cenário demonstrativo**, identificado como fictício. Em **Dados da coleta**, os alvos permanecem **Sem telemetria** até existir coleta válida. Quando a API agregada estiver disponível, configure `VITE_MONITORING_API_URL` com sua URL HTTPS autorizada no projeto de cada plataforma e gere um novo deploy. O endereço deve apontar para o contrato agregado descrito no [guia de monitoramento](intelligent-cost-management/docs/MONITORAMENTO_FRONTEND.md), com autorização e CORS compatíveis com a origem publicada. O JSON demonstrativo usa `mode: demo` e não deve ser configurado como API real.
 
 Variáveis `VITE_` são incorporadas ao JavaScript durante o build e ficam públicas: não inclua tokens, senhas ou credenciais. Alterar essas variáveis exige novo build. Veja a [documentação de variáveis do Vite](https://vite.dev/guide/env-and-mode).
 
@@ -136,7 +139,7 @@ O arquivo `/mock-monitoring.json` é uma ponte local de desenvolvimento; uma pub
 
 - Abrir `/`, `/dashboard`, `/monitoramento` e `/custos/ICM-001` diretamente e atualizar a página.
 - Conferir carregamento de gráficos, fontes e estilos nos temas claro e escuro, no celular e no desktop.
-- Sem API configurada, confirmar **Sem telemetria**; com API configurada, conferir origem, horário e expiração da observação.
+- Sem API configurada, confirmar **Dados fictícios**, os 16 alvos e o download JSON; em **Dados da coleta**, confirmar **Sem telemetria**. Com API configurada, conferir origem, horário e expiração da observação.
 - Registrar as URLs finais na tabela de links deste README.
 
 ## Funcionalidades
@@ -144,7 +147,7 @@ O arquivo `/mock-monitoring.json` é uma ponte local de desenvolvimento; uma pub
 - Interface clara e uniforme entre páginas institucionais e aplicação, com azul sóbrio, tipografia legível, gráficos em tons discretos e valores com algarismos de largura fixa.
 - Modo claro e escuro pelo botão de sol/lua no cabeçalho, disponível também no celular. Segue o sistema na primeira visita e salva a escolha no navegador; alterações são sincronizadas entre abas. As cores compartilhadas ficam em `src/styles/theme.css`.
 - Apresentação do objetivo de automatizar rotinas, conectar as ferramentas principais e responder às dúvidas da equipe pelo chatbot.
-- Botão **Chatbot — em breve**, reservado para acesso futuro e sem interação de conversa ou simulação de respostas.
+- Link **Acessar chatbot**, habilitado e compartilhado pelas páginas institucionais, com abertura do ambiente da equipe em nova aba.
 - Páginas independentes, menu mobile acessível, indicação da rota ativa, Escape, contenção de foco e bloqueio da rolagem de fundo.
 - **120 cards de colaboradores fictícios**, com título, descrição, departamento, custo mensal e tabela de composição.
 - Tabelas dos cards com salário base, benefícios fixos, despesas variáveis, referência, fontes e variação mensal.
@@ -252,7 +255,7 @@ docs/ESCOPO_FRONTEND.md       # Correspondência com o contexto fornecido
 
 [Protótipo Figma fornecido](https://www.figma.com/design/Q6pYa2PRIZKpCFZ2L3BZuX/Untitled?node-id=0-1). O arquivo não pôde ser acessado durante a implementação; não se afirma fidelidade ao protótipo. Não foram encontrados logos oficiais.
 
-O visual mantém uma apresentação sóbria, com Inter e temas claro e escuro. O banner institucional usa uma paleta clara no modo claro e azul-marinho no modo escuro, sem resumo operacional ou indicadores financeiros. Tipografia, margens e botões se adaptam à largura da tela. O destaque apresenta o objetivo de automação e o botão futuro do chatbot; dashboard, catálogo e composição de custos aparecem como um caso de uso da solução.
+O visual mantém uma apresentação sóbria, com Inter e temas claro e escuro. O banner institucional combina a apresentação da automação com uma prévia de telemetria em azul-marinho: total de alvos, distribuição dos estados e três aplicativos em destaque. Os números vêm do mesmo JSON demonstrativo do monitoramento, com identificação de dados fictícios, referência fixa e links para o painel completo. Tipografia, margens e botões se adaptam à largura da tela; no celular, a prévia aparece abaixo da apresentação. O atalho do chatbot abre o ambiente externo da equipe; dashboard, catálogo e composição de custos aparecem como um caso de uso da solução.
 
 Os testes verificam o caso 101 de R$ 12.025,50, associação por CPF normalizado, isolamento por competência, integridade dos 120 cards, reconciliação dos gráficos, filtros, paginação e ausência de CPF completo na tela. Os fluxos são executados em **1440 × 1000**, **768 × 1024** e **390 × 844**. Capturas ficam em `artifacts/` e traces de falha em `test-results/`, pastas ignoradas pelo Git.
 
