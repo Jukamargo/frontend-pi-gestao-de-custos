@@ -1,0 +1,12 @@
+node_modules
+dist
+dist-ssr
+playwright-report
+test-results
+artifacts
+.git
+.gitignore
+*.log
+.env
+.env.*
+!.env.example
